@@ -172,6 +172,8 @@ ${historyBody ? `\n## История мира\n\n${historyBody}\n` : ""}
 )
 
 // Персонажи = characters/
+const activePcs = pcs.filter((p) => !p.data.former)
+const formerPcs = pcs.filter((p) => p.data.former)
 const npcs = byType("npc").sort((a, b) => a.title.localeCompare(b.title, "ru"))
 write(
   "characters/index.md",
@@ -179,9 +181,9 @@ write(
   `## Партия
 
 <div class="hero-grid">
-${pcs.map(heroCard("characters")).join("\n")}
+${activePcs.map(heroCard("characters")).join("\n")}
 </div>
-
+${formerPcs.length ? `\n### Покинули партию\n\n${formerPcs.map((p) => `- [${p.title}](${rel("characters", p.slug)}.md)${p.data.status ? ` — ${p.data.status}` : ""}`).join("\n")}\n` : ""}
 ## Цели
 
 ${bodyOf("goals")}

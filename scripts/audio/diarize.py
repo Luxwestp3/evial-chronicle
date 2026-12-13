@@ -160,23 +160,41 @@ def main():
             sim_mat[ci, ri] = float(cluster_embs[c] @ ref_embs[ri])
         print(f"SPK_{c} ({cluster_dur[c]:6.1f}s)  "[:20].ljust(20) + "".join(f"{sim_mat[ci, ri]:11.3f}" for ri in range(len(ref_names))))
 
-    best_score = -1e9
-    best_perm = None
-    for perm in itertools.permutations(range(len(ref_names)), min(len(clusters), len(ref_names))):
-        sc = sum(sim_mat[ci, perm[ci]] for ci in range(len(perm)))
-        if sc > best_score:
-            best_score = sc
-            best_perm = perm
+    # Оптимальный матчинг кластеров к референсам с порогом sim >= 0.42:
+    # работает и при >6 спикерах (гости), и если кто-то из основных игроков отсутствовал.
+    MIN_SIM = 0.42
+    best_score = -1.0
+    best_assign = {}
+
+    def dfs(ri: int, used: set, cur: dict, score: float):
+        nonlocal best_score, best_assign
+        if ri == len(ref_names):
+            if score > best_score:
+                best_score = score
+                best_assign = dict(cur)
+            return
+        # вариант: этот референс отсутствует на сессии
+        dfs(ri + 1, used, cur, score)
+        for ci in range(len(clusters)):
+            if ci not in used and sim_mat[ci, ri] >= MIN_SIM:
+                used.add(ci)
+                cur[ci] = ri
+                dfs(ri + 1, used, cur, score + sim_mat[ci, ri])
+                del cur[ci]
+                used.remove(ci)
+
+    dfs(0, set(), {}, 0.0)
 
     cluster_map = {}
     print("\n=== Маппинг кластеров ===")
     for ci, c in enumerate(clusters):
-        if ci < len(best_perm):
-            name = ref_names[best_perm[ci]]
-            sim = sim_mat[ci, best_perm[ci]]
+        if ci in best_assign:
+            ri = best_assign[ci]
+            name = ref_names[ri]
+            sim = sim_mat[ci, ri]
         else:
             name = f"SPK_{c}"
-            sim = 0.0
+            sim = float(np.max(sim_mat[ci])) if len(ref_names) else 0.0
         cluster_map[c] = name
         print(f"  SPK_{c} ({cluster_dur[c]:6.1f}s) -> {name:12s} (sim={sim:.3f})")
 
