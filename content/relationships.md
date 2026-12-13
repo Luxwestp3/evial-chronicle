@@ -1,7 +1,7 @@
 ---
 title: Связи в партии и осведомлённость
 type: summary
-updated_session: 5
+updated_session: 6
 ---
 
 # Связи в партии и осведомлённость
@@ -37,3 +37,6 @@ updated_session: 5
 | Контракт [Бабалая](characters/pc/babalai.md) с хтонической сущностью | [Бабалай](characters/pc/babalai.md), [Хаген](characters/pc/hagen.md), «Братство Нового Рассвета» | В [Сессии 5](sessions/005-narn-capital-and-brotherhood.md) выяснилось, что у гостей тот же покровитель; при разговоре об этом узнал и Хаген |
 | Печать на письме [Каина](characters/pc/kain.md) — герб рода **Сандерспайк** | [Каин](characters/pc/kain.md), сэр Стефан, стража и **Дзирт** | Из-за поисков печати в архиве Дзирт вызвал Каина на личную встречу ([Сессия 5](sessions/005-narn-capital-and-brotherhood.md)) |
 | Амулет [Хагена](characters/pc/hagen.md) связан с пятью Платоновыми телами; клятва Майрону | Вся партия, «Братство Нового Рассвета» | Хаген принёс клятву чести в обмен на эти сведения ([Сессия 5](sessions/005-narn-capital-and-brotherhood.md)) |
+| Запечатанное письмо **Дзирта** в Императорский дворец [Эбина](places/empire-ebin.md) | [Каин](characters/pc/kain.md), **Дзирт** | Передано на приватной встрече в Нарне ([Сессия 6](sessions/006-loth-and-saints-crypt.md)) |
+| Золотой глаз на амулете [Каина](characters/pc/kain.md) — символ бога аасимаров времён распада Эбина | Вся партия | Опознан [Геннадиусом](characters/pc/gennadius.md) (Религия 21); от заговора «Свет» загорается мягким голубым сиянием ([Сессия 6](sessions/006-loth-and-saints-crypt.md)) |
+| [Бабалай](characters/pc/babalai.md) засосал в вазу покровителя весь божественный свет вместе со всеми четырьмя возносящимися святыми | [Бабалай](characters/pc/babalai.md), [Каин](characters/pc/kain.md) (стояли снаружи храма) | Геннадиус и Хаген в этот момент были внизу в крипте ([Сессия 6](sessions/006-loth-and-saints-crypt.md)) |
